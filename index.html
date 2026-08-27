@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sanctuary of Lethea</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@400;500;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#F6F1E6;
+    --marble:#FBF9F4;
+    --limestone:#E3D8BF;
+    --aegean:#1C3C4B;
+    --aegean-deep:#0E232D;
+    --bronze:#AD8952;
+    --bronze-light:#D6B87E;
+    --stone-dark:#1C1815;
+    --stone-dark-2:#26211C;
+    --ink:#2A2621;
+    --ink-soft:#5B564C;
+    --line: rgba(42,38,33,0.12);
+    --shadow: 0 30px 60px -30px rgba(14,35,45,0.35);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Manrope',sans-serif;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:500;
+    margin:0;
+    letter-spacing:0.01em;
+  }
+  p{margin:0; line-height:1.7; color:var(--ink-soft);}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  button{font-family:inherit; cursor:pointer;}
+  .wrap{max-width:1280px; margin:0 auto; padding:0 48px;}
+  @media(max-width:720px){.wrap{padding:0 22px;}}
+
+  .eyebrow{
+    font-family:'Manrope',sans-serif;
+    font-size:11.5px;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--bronze);
+    font-weight:600;
+    display:inline-block;
+    margin-bottom:18px;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:16px 32px;
+    border-radius:2px;
+    font-size:12.5px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    font-weight:600;
+    border:1px solid transparent;
+    transition:all .35s cubic-bezier(.4,0,.2,1);
+  }
+  .btn-primary{background:var(--aegean); color:var(--marble);}
+  .btn-primary:hover{background:var(--aegean-deep); transform:translateY(-2px); box-shadow:0 14px 30px -12px rgba(14,35,45,0.55);}
+  .btn-outline{background:transparent; color:var(--ivory); border-color:rgba(246,241,230,0.45);}
+  .btn-outline:hover{background:rgba(246,241,230,0.12); border-color:var(--ivory);}
+  .btn-dark{background:transparent; color:var(--ink); border-color:rgba(42,38,33,0.3);}
+  .btn-dark:hover{background:var(--ink); color:var(--marble); border-color:var(--ink);}
+  .btn-bronze{background:var(--bronze); color:var(--stone-dark);}
+  .btn-bronze:hover{background:var(--bronze-light); transform:translateY(-2px);}
+
+  /* ---------- meander divider (signature motif, used sparingly) ---------- */
+  .meander{
+    width:100%;
+    height:14px;
+    background-repeat:repeat-x;
+    background-size:42px 14px;
+    opacity:0.55;
+  }
+  .meander-bronze{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='14' viewBox='0 0 42 14'%3E%3Cpath d='M0 13 H8 V1 H21 V9 H13 V5 H21 M21 13 H29 V1 H42' fill='none' stroke='%23AD8952' stroke-width='1.4'/%3E%3C/svg%3E");
+  }
+  .meander-ivory{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='14' viewBox='0 0 42 14'%3E%3Cpath d='M0 13 H8 V1 H21 V9 H13 V5 H21 M21 13 H29 V1 H42' fill='none' stroke='%23F6F1E6' stroke-width='1.4'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ============ NAV ============ */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:500;
+    padding:26px 0;
+    transition:all .45s ease;
+  }
+  header.scrolled{
+    padding:14px 0;
+    background:rgba(28,60,75,0.92);
+    backdrop-filter:blur(10px);
+    box-shadow:0 8px 30px -14px rgba(0,0,0,0.4);
+  }
+  nav.wrap{display:flex; align-items:center; justify-content:space-between;}
+  .logo{
+    font-family:'Cinzel',serif;
+    font-size:16px;
+    letter-spacing:0.22em;
+    color:var(--ivory);
+    text-transform:uppercase;
+  }
+  .nav-links{display:flex; align-items:center; gap:34px; list-style:none; margin:0; padding:0;}
+  .nav-links a{
+    font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
+    color:rgba(246,241,230,0.85); font-weight:500;
+    position:relative; padding-bottom:4px;
+  }
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--bronze-light);
+    transition:width .3s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    padding:11px 22px; border:1px solid rgba(246,241,230,0.5); color:var(--ivory);
+    font-size:11px; letter-spacing:0.14em; text-transform:uppercase; border-radius:2px;
+    transition:all .3s ease;
+  }
+  .nav-cta:hover{background:var(--ivory); color:var(--aegean-deep); border-color:var(--ivory);}
+  .nav-toggle{display:none; flex-direction:column; gap:5px; background:none; border:none; padding:6px;}
+  .nav-toggle span{width:24px; height:1.5px; background:var(--ivory);}
+  @media(max-width:920px){
+    .nav-links, .nav-cta.desktop-only{display:none;}
+    .nav-toggle{display:flex;}
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    text-align:center;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse 90% 60% at 50% 0%, rgba(214,184,126,0.16), transparent 60%),
+      linear-gradient(180deg, #2E4657 0%, #1C3C4B 34%, #12262F 62%, #0B181E 100%);
+  }
+  .hero-sky{
+    position:absolute; inset:0;
+    background:
+      radial-gradient(600px 300px at 72% 18%, rgba(238,190,120,0.55), transparent 70%),
+      radial-gradient(220px 220px at 74% 16%, rgba(255,225,170,0.9), transparent 65%);
+    mix-blend-mode:screen;
+  }
+  .hero-mountains{
+    position:absolute; inset:0; bottom:0; width:100%; height:60%; top:auto;
+  }
+  .hero-ruin{
+    position:absolute; bottom:24%; left:50%; transform:translateX(-50%);
+    width:min(560px, 60vw);
+    opacity:0.92;
+  }
+  .hero-vignette{
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(11,24,30,0.15) 0%, rgba(11,24,30,0.05) 30%, rgba(11,24,30,0.55) 100%);
+  }
+  .hero-content{position:relative; z-index:5; padding:0 24px; max-width:900px;}
+  .hero-seal{
+    width:64px; height:64px; margin:0 auto 26px;
+    opacity:0.85;
+  }
+  .hero-content .eyebrow{color:var(--bronze-light);}
+  .hero h1{
+    font-size:clamp(40px, 6.4vw, 84px);
+    color:var(--marble);
+    letter-spacing:0.03em;
+    line-height:1.05;
+    text-shadow:0 8px 40px rgba(0,0,0,0.35);
+  }
+  .hero .subtitle{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:clamp(18px,2.4vw,26px);
+    color:var(--limestone);
+    margin-top:22px;
+  }
+  .hero .support{
+    font-size:14.5px; color:rgba(246,241,230,0.72);
+    max-width:520px; margin:16px auto 0; line-height:1.8;
+  }
+
+  .booking-bar{
+    position:relative; z-index:5;
+    margin-top:56px;
+    background:rgba(251,249,244,0.14);
+    border:1px solid rgba(246,241,230,0.28);
+    backdrop-filter:blur(14px);
+    border-radius:3px;
+    display:flex;
+    padding:8px;
+    gap:2px;
+    width:min(880px, 92vw);
+  }
+  .bb-field{
+    flex:1; padding:14px 20px; text-align:left; border-right:1px solid rgba(246,241,230,0.18);
+  }
+  .bb-field:last-of-type{border-right:none;}
+  .bb-field label{
+    display:block; font-size:10px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--bronze-light); margin-bottom:5px; font-weight:600;
+  }
+  .bb-field select, .bb-field input{
+    background:none; border:none; color:var(--ivory); font-family:'Manrope',sans-serif;
+    font-size:13.5px; width:100%; padding:0; outline:none;
+  }
+  .bb-field select option{color:#111;}
+  .bb-submit{
+    background:var(--bronze); border:none; color:var(--stone-dark);
+    padding:0 30px; font-size:11.5px; letter-spacing:0.14em; text-transform:uppercase; font-weight:700;
+    border-radius:2px; transition:background .3s ease;
+    white-space:nowrap;
+  }
+  .bb-submit:hover{background:var(--bronze-light);}
+  @media(max-width:920px){
+    .booking-bar{flex-wrap:wrap;}
+    .bb-field{flex:1 1 40%; border-right:none; border-bottom:1px solid rgba(246,241,230,0.18);}
+    .bb-submit{flex:1 1 100%; padding:16px; margin-top:6px;}
+  }
+  .hero-footnote{
+    position:relative; z-index:5; margin-top:22px;
+    font-family:'Cormorant Garamond',serif; font-style:italic;
+    font-size:14px; color:rgba(246,241,230,0.6); letter-spacing:0.02em;
+  }
+  .scroll-cue{
+    position:absolute; bottom:30px; left:50%; transform:translateX(-50%); z-index:5;
+    width:1px; height:46px; background:linear-gradient(180deg, rgba(246,241,230,0.7), transparent);
+  }
+  .scroll-cue::after{
+    content:''; position:absolute; top:0; left:-2.5px; width:6px; height:6px; border-radius:50%;
+    background:var(--bronze-light); animation:cue 2.4s ease-in-out infinite;
+  }
+  @keyframes cue{0%{top:0; opacity:1;}90%{top:40px; opacity:0;}100%{top:40px; opacity:0;}}
+
+  /* ============ SECTION generic ============ */
+  section{position:relative;}
+  .section-pad{padding:130px 0;}
+  @media(max-width:720px){.section-pad{padding:88px 0;}}
+  .section-head{max-width:640px; margin-bottom:64px;}
+  .section-head.center{margin-left:auto; margin-right:auto; text-align:center;}
+  .section-head h2{font-size:clamp(32px,4vw,52px); color:var(--ink); line-height:1.1;}
+
+  /* ============ INTRO ============ */
+  .intro-grid{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:80px; align-items:center;
+  }
+  @media(max-width:900px){.intro-grid{grid-template-columns:1fr; gap:44px;}}
+  .intro-art{
+    position:relative; aspect-ratio:4/5; border-radius:2px; overflow:hidden;
+    background:
+      linear-gradient(160deg, #E7DEC7 0%, #D8CBA8 40%, #B9A97C 68%, #8B7A55 100%);
+    box-shadow:var(--shadow);
+  }
+  .intro-art::before{
+    content:''; position:absolute; inset:0;
+    background:
+      repeating-linear-gradient(100deg, rgba(255,255,255,0.06) 0 2px, transparent 2px 26px),
+      linear-gradient(0deg, rgba(28,56,71,0.35), transparent 55%);
+  }
+  .intro-art .col{
+    position:absolute; bottom:0; width:13%; background:linear-gradient(180deg, #F3EDDC, #C9BB98);
+    box-shadow:inset -6px 0 10px rgba(0,0,0,0.08);
+  }
+  .intro-art .col:nth-child(1){left:14%; height:78%;}
+  .intro-art .col:nth-child(2){left:32%; height:88%;}
+  .intro-art .col:nth-child(3){left:50%; height:70%;}
+  .intro-art .col:nth-child(4){left:68%; height:92%;}
+  .intro-text p{font-size:16.5px; margin-bottom:22px;}
+  .intro-text p.lede{
+    font-family:'Cormorant Garamond',serif; font-size:24px; font-style:italic; color:var(--ink);
+    line-height:1.55; margin-bottom:28px;
+  }
+
+  /* ============ ROOMS ============ */
+  .room-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:36px;}
+  @media(max-width:860px){.room-grid{grid-template-columns:1fr;}}
+  .room-card{
+    background:var(--marble); border:1px solid var(--line); border-radius:2px; overflow:hidden;
+    transition:transform .4s ease, box-shadow .4s ease;
+  }
+  .room-card:hover{transform:translateY(-6px); box-shadow:var(--shadow);}
+  .room-media{
+    aspect-ratio:16/10; position:relative; overflow:hidden;
+  }
+  .room-media img.rm{width:100%; height:100%; object-fit:cover; transition:transform .8s ease;}
+  .room-card:hover .room-media img.rm{transform:scale(1.06);}
+  .room-price-tag{
+    position:absolute; top:16px; right:16px; background:rgba(28,56,75,0.85); color:var(--ivory);
+    padding:8px 14px; font-size:12px; letter-spacing:0.04em; border-radius:2px; backdrop-filter:blur(4px);
+  }
+  .room-price-tag b{color:var(--bronze-light); font-weight:700;}
+  .room-body{padding:30px 30px 32px;}
+  .room-body h3{font-size:26px; margin-bottom:10px;}
+  .room-body > p{font-size:14.5px; margin-bottom:18px;}
+  .room-amenities{list-style:none; margin:0 0 26px; padding:0; display:flex; flex-wrap:wrap; gap:8px 18px;}
+  .room-amenities li{
+    font-size:12px; color:var(--ink-soft); letter-spacing:0.01em; position:relative; padding-left:14px;
+  }
+  .room-amenities li::before{content:''; position:absolute; left:0; top:7px; width:5px; height:5px; background:var(--bronze); border-radius:50%;}
+  .room-book-btn{width:100%; justify-content:center; padding:14px;}
+
+  /* ============ EXPERIENCE ============ */
+  .exp-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:2px; background:var(--line);}
+  @media(max-width:920px){.exp-grid{grid-template-columns:repeat(2,1fr);}}
+  .exp-card{
+    background:var(--ivory); padding:46px 32px; min-height:340px;
+    display:flex; flex-direction:column; justify-content:flex-end; gap:16px;
+    position:relative; overflow:hidden;
+  }
+  .exp-card .num{
+    font-family:'Cormorant Garamond',serif; font-size:15px; color:var(--bronze); font-style:italic;
+  }
+  .exp-card h3{font-size:23px;}
+  .exp-card p{font-size:14px;}
+  .exp-icon{
+    position:absolute; top:34px; right:28px; width:34px; height:34px; opacity:0.5;
+    transition:transform .5s ease, opacity .5s ease;
+  }
+  .exp-card:hover .exp-icon{transform:rotate(20deg) scale(1.1); opacity:0.85;}
+  .exp-card:hover{background:#EFE8D6;}
+
+  /* ============ AMENITIES ============ */
+  .amenities-section{background:var(--aegean); color:var(--ivory);}
+  .amenities-section .section-head h2{color:var(--marble);}
+  .amenities-section .section-head p{color:rgba(246,241,230,0.7);}
+  .amen-grid{
+    display:grid; grid-template-columns:repeat(5,1fr); gap:1px; background:rgba(246,241,230,0.14);
+    border:1px solid rgba(246,241,230,0.14);
+  }
+  @media(max-width:900px){.amen-grid{grid-template-columns:repeat(2,1fr);}}
+  .amen-item{
+    background:var(--aegean); padding:34px 22px; display:flex; flex-direction:column; gap:14px; align-items:flex-start;
+    transition:background .3s ease;
+  }
+  .amen-item:hover{background:var(--aegean-deep);}
+  .amen-item svg{width:26px; height:26px; stroke:var(--bronze-light);}
+  .amen-item span{font-size:13.5px; letter-spacing:0.02em; color:rgba(246,241,230,0.9);}
+
+  /* ============ GALLERY ============ */
+  .gallery-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:130px; gap:10px;
+  }
+  @media(max-width:900px){.gallery-grid{grid-template-columns:repeat(2,1fr); grid-auto-rows:120px;}}
+  .g-tile{
+    position:relative; border-radius:2px; overflow:hidden; color:var(--ivory);
+    display:flex; align-items:flex-end; padding:14px;
+  }
+  .g-tile span{font-size:11.5px; letter-spacing:0.08em; text-transform:uppercase; position:relative; z-index:2; opacity:0.92;}
+  .g-tile::after{content:''; position:absolute; inset:0; background:linear-gradient(180deg, transparent 45%, rgba(10,20,25,0.55));}
+  .g-tile:hover{outline:1px solid var(--bronze-light);}
+  .g1{grid-column:span 2; grid-row:span 2;}
+  .g6{grid-column:span 2;}
+  .g9{grid-row:span 2;}
+
+  /* ============ LOCATION ============ */
+  .loc-grid{display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;}
+  @media(max-width:900px){.loc-grid{grid-template-columns:1fr; gap:44px;}}
+  .loc-map{
+    position:relative; aspect-ratio:1/1; border-radius:2px; overflow:hidden;
+    background:radial-gradient(circle at 50% 50%, #E7DEC7, #CBB98D 55%, #9C8A63 100%);
+  }
+  .loc-map svg{position:absolute; inset:0; width:100%; height:100%;}
+  .loc-stats{display:flex; gap:40px; margin:34px 0 30px;}
+  .loc-stat b{display:block; font-family:'Cormorant Garamond',serif; font-size:36px; color:var(--aegean);}
+  .loc-stat span{font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-soft);}
+
+  /* ============ REVIEWS ============ */
+  .review-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:36px;}
+  @media(max-width:900px){.review-grid{grid-template-columns:1fr;}}
+  .review-card{
+    padding:38px 34px; background:var(--marble); border:1px solid var(--line); border-radius:2px;
+  }
+  .review-mark{font-family:'Cormorant Garamond',serif; font-size:56px; color:var(--bronze); line-height:0.5; display:block; margin-bottom:18px;}
+  .review-card p.quote{font-family:'Cormorant Garamond',serif; font-size:19px; font-style:italic; color:var(--ink); line-height:1.6;}
+  .review-name{margin-top:22px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft);}
+
+  /* ============ FINAL CTA ============ */
+  .final-cta{
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 0%, rgba(214,184,126,0.14), transparent 60%),
+      linear-gradient(160deg, #16303F, #0B1B22);
+    color:var(--ivory); text-align:center; padding:150px 0;
+  }
+  .final-cta h2{font-size:clamp(34px,5vw,58px); color:var(--marble);}
+  .final-cta p{max-width:480px; margin:20px auto 40px; color:rgba(246,241,230,0.72); font-size:15px;}
+  .final-cta .cta-row{display:flex; gap:18px; justify-content:center; flex-wrap:wrap;}
+
+  /* ============ HISTORY (dark, distinct) ============ */
+  .history{
+    background:
+      radial-gradient(700px 400px at 15% 10%, rgba(173,137,82,0.08), transparent 60%),
+      radial-gradient(700px 400px at 85% 90%, rgba(173,137,82,0.06), transparent 60%),
+      var(--stone-dark);
+    color:var(--limestone); padding:150px 0 130px; position:relative; overflow:hidden;
+  }
+  .history::before{
+    content:''; position:absolute; inset:0; opacity:0.5; pointer-events:none;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.012) 0 1px, transparent 1px 3px);
+  }
+  .history-seal{
+    position:absolute; top:60px; right:-40px; width:340px; height:340px; opacity:0.06;
+  }
+  .history-inner{max-width:760px; margin:0 auto; position:relative; z-index:2;}
+  .history .eyebrow{color:var(--bronze-light);}
+  .history h2{
+    font-family:'Cinzel',serif; font-size:clamp(28px,3.6vw,40px); color:var(--bronze-light);
+    letter-spacing:0.05em; margin-bottom:14px;
+  }
+  .history-sub{
+    font-family:'Cormorant Garamond',serif; font-style:italic; font-size:19px; color:var(--limestone);
+    opacity:0.85; margin-bottom:52px;
+  }
+  .history-quote-mark{
+    font-family:'Cormorant Garamond',serif; font-size:110px; color:var(--bronze); opacity:0.35; line-height:0.4;
+    display:block; margin-bottom:6px;
+  }
+  .history-body h4{
+    font-family:'Cinzel',serif; font-size:20px; color:var(--marble); font-weight:500; margin-bottom:22px; letter-spacing:0.02em;
+  }
+  .history-body p{
+    color:rgba(228,216,193,0.82); font-size:16px; line-height:1.9; margin-bottom:24px;
+  }
+  .history-body b{color:var(--bronze-light); font-weight:600;}
+  .history-inscription{
+    margin-top:50px; padding-top:40px; border-top:1px solid rgba(214,184,126,0.25); text-align:center;
+  }
+  .history-inscription p{
+    font-family:'Cinzel',serif; font-size:clamp(19px,2.4vw,26px); color:var(--bronze-light);
+    letter-spacing:0.04em; line-height:1.6;
+  }
+
+  /* ============ FOOTER ============ */
+  footer{background:var(--aegean-deep); color:rgba(246,241,230,0.75); padding:80px 0 30px;}
+  .foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:50px; padding-bottom:60px; border-bottom:1px solid rgba(246,241,230,0.1);}
+  @media(max-width:800px){.foot-grid{grid-template-columns:1fr 1fr; row-gap:40px;}}
+  .foot-grid h5{font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--bronze-light); margin-bottom:20px; font-weight:600;}
+  .foot-grid ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px;}
+  .foot-grid ul a{font-size:13.5px; color:rgba(246,241,230,0.72); transition:color .25s ease;}
+  .foot-grid ul a:hover{color:var(--marble);}
+  .foot-brand .logo{margin-bottom:16px; display:block;}
+  .foot-brand p{font-size:13.5px; color:rgba(246,241,230,0.6); max-width:260px;}
+  .foot-bottom{display:flex; justify-content:space-between; align-items:center; padding-top:26px; font-size:12px; color:rgba(246,241,230,0.45); flex-wrap:wrap; gap:12px;}
+
+  /* ============ MODAL ============ */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(14,26,32,0.72); backdrop-filter:blur(6px);
+    z-index:1000; display:flex; align-items:center; justify-content:center; padding:24px;
+    opacity:0; pointer-events:none; transition:opacity .35s ease;
+  }
+  .modal-overlay.open{opacity:1; pointer-events:auto;}
+  .modal{
+    background:var(--marble); width:min(520px, 100%); border-radius:3px; padding:44px 40px;
+    transform:translateY(18px); transition:transform .35s ease; max-height:86vh; overflow:auto;
+  }
+  .modal-overlay.open .modal{transform:translateY(0);}
+  .modal-head{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;}
+  .modal h3{font-size:26px;}
+  .modal-close{background:none; border:none; font-size:22px; color:var(--ink-soft); line-height:1;}
+  .modal-sub{font-size:13px; color:var(--ink-soft); margin-bottom:28px;}
+  .modal-row{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;}
+  .m-field{display:flex; flex-direction:column; gap:6px;}
+  .m-field label{font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-soft); font-weight:600;}
+  .m-field select, .m-field input{
+    border:1px solid var(--line); padding:11px 12px; border-radius:2px; font-family:inherit; font-size:13.5px; background:var(--ivory); color:var(--ink);
+  }
+  .m-experiences{display:flex; flex-direction:column; gap:10px; margin-bottom:26px;}
+  .m-check{display:flex; align-items:center; gap:10px; font-size:13.5px; color:var(--ink-soft);}
+  .modal .btn{width:100%; justify-content:center;}
+  .modal-confirm{
+    display:none; text-align:center; padding:20px 0;
+  }
+  .modal-confirm.show{display:block;}
+  .modal-confirm .check{font-family:'Cormorant Garamond',serif; font-size:44px; color:var(--bronze); display:block; margin-bottom:14px;}
+</style>
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<header id="siteHeader">
+  <nav class="wrap">
+    <a href="#top" class="logo">Lethea</a>
+    <ul class="nav-links">
+      <li><a href="#rooms">Stay</a></li>
+      <li><a href="#experience">Experiences</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#location">Location</a></li>
+      <li><a href="#history">History</a></li>
+    </ul>
+    <button class="nav-cta desktop-only" onclick="openBooking()">Book Your Stay</button>
+    <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('mobile-open')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="top">
+  <div class="hero-sky"></div>
+  <svg class="hero-mountains" viewBox="0 0 1440 500" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,500 L0,300 L180,180 L340,260 L520,120 L700,240 L900,90 L1100,220 L1260,150 L1440,280 L1440,500 Z" fill="#0F2530" opacity="0.9"/>
+    <path d="M0,500 L0,360 L220,260 L400,330 L620,220 L820,320 L1020,200 L1220,310 L1440,240 L1440,500 Z" fill="#0B1B22"/>
+  </svg>
+  <svg class="hero-ruin" viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#D8CBA8" stroke-width="2" opacity="0.55">
+      <rect x="40" y="60" width="16" height="70"/>
+      <rect x="90" y="40" width="16" height="90"/>
+      <rect x="140" y="55" width="16" height="75"/>
+      <rect x="200" y="30" width="16" height="100"/>
+      <rect x="255" y="58" width="16" height="72"/>
+      <rect x="305" y="45" width="16" height="85"/>
+      <line x1="30" y1="130" x2="330" y2="130"/>
+      <line x1="30" y1="128" x2="330" y2="128"/>
+    </g>
+  </svg>
+  <div class="hero-vignette"></div>
+
+  <div class="hero-content">
+    <svg class="hero-seal" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="46" fill="none" stroke="#D6B87E" stroke-width="1"/>
+      <circle cx="50" cy="50" r="34" fill="none" stroke="#D6B87E" stroke-width="1"/>
+      <g stroke="#D6B87E" stroke-width="1">
+        <line x1="50" y1="4" x2="50" y2="16"/><line x1="50" y1="84" x2="50" y2="96"/>
+        <line x1="4" y1="50" x2="16" y2="50"/><line x1="84" y1="50" x2="96" y2="50"/>
+        <line x1="17" y1="17" x2="25" y2="25"/><line x1="75" y1="75" x2="83" y2="83"/>
+        <line x1="83" y1="17" x2="75" y2="25"/><line x1="25" y1="75" x2="17" y2="83"/>
+      </g>
+      <circle cx="50" cy="50" r="4" fill="#D6B87E"/>
+    </svg>
+    <span class="eyebrow">Mount Aetheria &nbsp;·&nbsp; Greece</span>
+    <h1>The Sanctuary<br>of Lethea</h1>
+    <p class="subtitle">A retreat carved into the mountains of Greece.</p>
+    <p class="support">Where ancient stone, Mediterranean stillness, and timeless luxury meet.</p>
+  </div>
+
+  <div class="booking-bar reveal">
+    <div class="bb-field">
+      <label>Check In</label>
+      <input type="date" id="bbCheckin">
+    </div>
+    <div class="bb-field">
+      <label>Check Out</label>
+      <input type="date" id="bbCheckout">
+    </div>
+    <div class="bb-field">
+      <label>Guests</label>
+      <select id="bbGuests">
+        <option>1 Guest</option>
+        <option selected>2 Guests</option>
+        <option>3 Guests</option>
+        <option>4 Guests</option>
+      </select>
+    </div>
+    <div class="bb-field">
+      <label>Room / Suite</label>
+      <select id="bbRoom">
+        <option>Any Available</option>
+        <option>The Aetheria Suite</option>
+        <option>The Pilgrim Chamber</option>
+        <option>The Lethea Residence</option>
+        <option>The Sanctuary Villa</option>
+      </select>
+    </div>
+    <button class="bb-submit" onclick="openBooking()">Check Availability</button>
+  </div>
+  <p class="hero-footnote">"A secluded retreat. A forgotten sanctuary. An experience unlike any other."</p>
+  <div class="scroll-cue"></div>
+</section>
+
+<!-- ===================== INTRODUCTION ===================== -->
+<section class="section-pad">
+  <div class="wrap intro-grid">
+    <div class="intro-art reveal">
+      <div class="col"></div><div class="col"></div><div class="col"></div><div class="col"></div>
+    </div>
+    <div class="intro-text reveal">
+      <span class="eyebrow">A Place Beyond Time</span>
+      <p class="lede">"Hidden among the mountains of Greece, The Sanctuary of Lethea is a secluded retreat where ancient stone architecture meets contemporary luxury."</p>
+      <p>The hotel was raised around the preserved remains of an ancient sanctuary, its original stone walls and foundations woven deliberately into the architecture of every suite and corridor. Guests do not simply visit history here &mdash; they sleep within it, dine beside it, and walk its worn thresholds each morning.</p>
+      <p>Every detail, from the quarried limestone floors to the bronze fittings, was chosen to honour what stood here first: a place of pilgrimage, silence, and renewal, thousands of years before the first guest ever arrived.</p>
+      <button class="btn btn-dark" onclick="document.getElementById('history').scrollIntoView()">Discover the Sanctuary</button>
+    </div>
+  </div>
+</section>
+
+<div class="meander meander-bronze"></div>
+
+<!-- ===================== ROOMS ===================== -->
+<section class="section-pad" id="rooms" style="background:var(--limestone-bg, #EFE9DA);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Accommodation</span>
+      <h2>Stay Within the Sanctuary</h2>
+    </div>
+    <div class="room-grid">
+
+      <div class="room-card reveal">
+        <div class="room-media" style="background:linear-gradient(150deg,#3E5B67,#1C3C4B 60%,#0E232D);">
+          <div class="room-price-tag">From <b>€680</b> / night</div>
+        </div>
+        <div class="room-body">
+          <h3>The Aetheria Suite</h3>
+          <p>Named for the goddess once honoured on this ground, with uninterrupted views across the sanctuary valley.</p>
+          <ul class="room-amenities">
+            <li>Mountain view</li><li>Private terrace</li><li>King bed</li><li>Stone bath</li><li>2 Guests</li>
+          </ul>
+          <button class="btn btn-primary room-book-btn" onclick="openBooking('The Aetheria Suite')">View Suite</button>
+        </div>
+      </div>
+
+      <div class="room-card reveal">
+        <div class="room-media" style="background:linear-gradient(150deg,#C9BB98,#8B7A55 60%,#584A31);">
+          <div class="room-price-tag">From <b>€510</b> / night</div>
+        </div>
+        <div class="room-body">
+          <h3>The Pilgrim Chamber</h3>
+          <p>Set within a wing of original sanctuary stonework, quiet and low-lit, built for rest above all else.</p>
+          <ul class="room-amenities">
+            <li>Ancient stone walls</li><li>Mountain view</li><li>King bed</li><li>Private balcony</li><li>2 Guests</li>
+          </ul>
+          <button class="btn btn-primary room-book-btn" onclick="openBooking('The Pilgrim Chamber')">View Room</button>
+        </div>
+      </div>
+
+      <div class="room-card reveal">
+        <div class="room-media" style="background:linear-gradient(150deg,#4A6572,#233F4D 55%,#111F26);">
+          <div class="room-price-tag">From <b>€1,240</b> / night</div>
+        </div>
+        <div class="room-body">
+          <h3>The Lethea Residence</h3>
+          <p>A private residence wrapped around the sanctuary's outer terrace, with panoramic views in every direction.</p>
+          <ul class="room-amenities">
+            <li>Panoramic mountain view</li><li>Private pool</li><li>Large terrace</li><li>King bedroom &amp; living room</li><li>4 Guests</li>
+          </ul>
+          <button class="btn btn-primary room-book-btn" onclick="openBooking('The Lethea Residence')">View Residence</button>
+        </div>
+      </div>
+
+      <div class="room-card reveal">
+        <div class="room-media" style="background:linear-gradient(150deg,#D8CBA8,#AD8952 60%,#6B5636);">
+          <div class="room-price-tag">From <b>€1,580</b> / night</div>
+        </div>
+        <div class="room-body">
+          <h3>The Sanctuary Villa</h3>
+          <p>The most secluded address on the mountain, built around a private courtyard once part of the outer sanctuary wall.</p>
+          <ul class="room-amenities">
+            <li>Private courtyard</li><li>Infinity pool</li><li>Two bedrooms</li><li>Outdoor dining</li><li>4 Guests</li>
+          </ul>
+          <button class="btn btn-primary room-book-btn" onclick="openBooking('The Sanctuary Villa')">View Villa</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EXPERIENCE ===================== -->
+<section class="section-pad" id="experience">
+  <div class="wrap">
+    <div class="section-head center reveal" style="margin-left:auto; margin-right:auto;">
+      <span class="eyebrow">The Experience</span>
+      <h2>More Than a Stay</h2>
+    </div>
+  </div>
+  <div class="exp-grid">
+    <div class="exp-card reveal">
+      <svg class="exp-icon" viewBox="0 0 40 40" fill="none" stroke="#AD8952" stroke-width="1.4"><rect x="8" y="10" width="24" height="24"/><line x1="8" y1="18" x2="32" y2="18"/><line x1="16" y1="10" x2="16" y2="34"/></svg>
+      <span class="num">I.</span>
+      <h3>Ancient Stone</h3>
+      <p>Explore preserved sanctuary walls and original architectural fragments left exactly as they were found.</p>
+    </div>
+    <div class="exp-card reveal">
+      <svg class="exp-icon" viewBox="0 0 40 40" fill="none" stroke="#AD8952" stroke-width="1.4"><path d="M4 30 L14 14 L20 22 L26 10 L36 30 Z"/></svg>
+      <span class="num">II.</span>
+      <h3>Mountain Silence</h3>
+      <p>Walk through secluded mountain paths surrounded by the stillness of the Greek landscape.</p>
+    </div>
+    <div class="exp-card reveal">
+      <svg class="exp-icon" viewBox="0 0 40 40" fill="none" stroke="#AD8952" stroke-width="1.4"><path d="M12 6 v10 a4 4 0 0 0 8 0 V6"/><line x1="16" y1="16" x2="16" y2="34"/><path d="M28 6 c-4 6 -4 10 0 14 v14"/></svg>
+      <span class="num">III.</span>
+      <h3>Mediterranean Dining</h3>
+      <p>Experience locally sourced Greek cuisine inspired by recipes carried down through generations.</p>
+    </div>
+    <div class="exp-card reveal">
+      <svg class="exp-icon" viewBox="0 0 40 40" fill="none" stroke="#AD8952" stroke-width="1.4"><circle cx="20" cy="20" r="4"/><circle cx="20" cy="20" r="13"/></svg>
+      <span class="num">IV.</span>
+      <h3>Rituals of Renewal</h3>
+      <p>Private wellness experiences drawn from the natural rhythms of the mountain surrounding you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AMENITIES ===================== -->
+<section class="section-pad amenities-section">
+  <div class="wrap">
+    <div class="section-head center reveal" style="margin-left:auto; margin-right:auto;">
+      <span class="eyebrow">Amenities</span>
+      <h2>Everything You Need. Nothing You Don't.</h2>
+    </div>
+  </div>
+  <div class="amen-grid">
+    <div class="amen-item reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><path d="M2 18c2 2 4 2 6 0s4-2 6 0 4 2 6 0M2 13c2 2 4 2 6 0s4-2 6 0 4 2 6 0"/></svg><span>Infinity Pool</span></div>
+    <div class="amen-item reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><path d="M12 2c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10z"/></svg><span>Spa &amp; Wellness</span></div>
+    <div class="amen-item reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><path d="M6 2v8a2 2 0 0 0 2 2v10M6 2v8a2 2 0 0 1-2 2v10M18 2v20"/></svg><span>Fine Dining</span></div>
+    <div class="amen-item reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><path d="M3 20L10 6l4 8 3-5 4 11z"/></svg><span>Private Mountain Trails</span></div>
+    <div class="amen-item reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Concierge Service</span></div>
+    <div class="amen-item reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>Airport Transfers</span></div>
+    <div class="amen-item reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><path d="M4 20l6-16 4 10 3-4 3 10z"/></svg><span>Private Excursions</span></div>
+    <div class="amen-item reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><ellipse cx="12" cy="8" rx="7" ry="3"/><path d="M5 8v8a7 3 0 0 0 14 0V8"/></svg><span>Complimentary Breakfast</span></div>
+    <div class="amen-item reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><path d="M2 9c6-6 14-6 20 0M5 13c4-4 10-4 14 0M9 17c2-2 4-2 6 0"/><circle cx="12" cy="20" r="1"/></svg><span>High-Speed Wi-Fi</span></div>
+    <div class="amen-item reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><rect x="3" y="10" width="18" height="10"/><path d="M7 10V6a5 5 0 0 1 10 0v4"/></svg><span>Outdoor Terraces</span></div>
+  </div>
+</section>
+
+<!-- ===================== GALLERY ===================== -->
+<section class="section-pad" id="gallery">
+  <div class="wrap">
+    <div class="section-head reveal" style="display:flex; justify-content:space-between; align-items:flex-end; max-width:none;">
+      <div>
+        <span class="eyebrow">Gallery</span>
+        <h2>Explore Lethea</h2>
+      </div>
+    </div>
+    <div class="gallery-grid">
+      <div class="g-tile g1 reveal" style="background:linear-gradient(160deg,#2E4657,#0E232D);"><span>Mountain Landscape</span></div>
+      <div class="g-tile reveal" style="background:linear-gradient(160deg,#C9BB98,#8B7A55);"><span>Ancient Stone Walls</span></div>
+      <div class="g-tile reveal" style="background:linear-gradient(160deg,#3E5B67,#1C3C4B);"><span>Hotel Exterior</span></div>
+      <div class="g-tile g9 reveal" style="background:linear-gradient(200deg,#D8CBA8,#AD8952);"><span>Luxury Suite</span></div>
+      <div class="g-tile reveal" style="background:linear-gradient(160deg,#4A6572,#111F26);"><span>Infinity Pool</span></div>
+      <div class="g-tile reveal" style="background:linear-gradient(160deg,#B08C55,#5B4326);"><span>Greek Cuisine</span></div>
+      <div class="g-tile g6 reveal" style="background:linear-gradient(100deg,#EEBE78,#1C3C4B);"><span>Sunset Over the Mountains</span></div>
+      <div class="g-tile reveal" style="background:linear-gradient(160deg,#26211C,#1C1815);"><span>Stone Corridor</span></div>
+      <div class="g-tile reveal" style="background:linear-gradient(160deg,#8B7A55,#3E342222);"><span>Interior Architecture</span></div>
+      <div class="g-tile reveal" style="background:linear-gradient(160deg,#1C3C4B,#0B181E);"><span>Mediterranean Scenery</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="meander meander-bronze"></div>
+
+<!-- ===================== LOCATION ===================== -->
+<section class="section-pad" id="location">
+  <div class="wrap loc-grid">
+    <div class="reveal">
+      <span class="eyebrow">Location</span>
+      <h2 style="font-size:clamp(30px,3.6vw,44px); margin-bottom:22px;">Far From Everything.<br>Close to What Matters.</h2>
+      <p style="font-size:15.5px; margin-bottom:10px;">Hidden within the mountains of Greece, The Sanctuary of Lethea offers a rare sense of isolation without sacrificing comfort.</p>
+      <div class="loc-stats">
+        <div class="loc-stat"><b>45'</b><span>Nearest Airport</span></div>
+        <div class="loc-stat"><b>30'</b><span>Nearest Village</span></div>
+      </div>
+      <p style="font-size:13.5px; margin-bottom:30px;">Private transfer available on request.</p>
+      <button class="btn btn-dark" onclick="openBooking()">Plan Your Journey</button>
+    </div>
+    <div class="loc-map reveal">
+      <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#5B4326" stroke-width="1" opacity="0.35">
+          <path d="M0 60 Q150 100 300 40" fill="none"/>
+          <path d="M0 140 Q150 100 300 160" fill="none"/>
+          <path d="M0 220 Q150 260 300 210" fill="none"/>
+        </g>
+        <path d="M20 260 C 80 180, 120 150, 150 150 C 180 150, 210 100, 270 40" fill="none" stroke="#1C3C4B" stroke-width="2" stroke-dasharray="4 6"/>
+        <circle cx="150" cy="150" r="7" fill="#1C3C4B"/>
+        <circle cx="150" cy="150" r="14" fill="none" stroke="#1C3C4B" stroke-width="1"/>
+        <text x="160" y="145" font-family="Cormorant Garamond, serif" font-style="italic" font-size="13" fill="#1C3C4B">Lethea</text>
+        <circle cx="270" cy="40" r="4" fill="#5B4326"/>
+        <text x="240" y="30" font-family="Manrope, sans-serif" font-size="9" letter-spacing="1" fill="#5B4326">AIRPORT</text>
+        <circle cx="20" cy="260" r="4" fill="#5B4326"/>
+        <text x="26" y="278" font-family="Manrope, sans-serif" font-size="9" letter-spacing="1" fill="#5B4326">VILLAGE</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== REVIEWS ===================== -->
+<section class="section-pad" style="background:#EFE9DA;">
+  <div class="wrap">
+    <div class="section-head center reveal" style="margin-left:auto; margin-right:auto;">
+      <span class="eyebrow">Guest Reviews</span>
+      <h2>Those Who Stayed Remember</h2>
+    </div>
+    <div class="review-grid">
+      <div class="review-card reveal">
+        <span class="review-mark">&ldquo;</span>
+        <p class="quote">There is something impossible to describe about waking up surrounded by mountains and ancient stone.</p>
+        <div class="review-name">Elena M.</div>
+      </div>
+      <div class="review-card reveal">
+        <span class="review-mark">&ldquo;</span>
+        <p class="quote">It felt less like staying at a hotel and more like discovering a place that had been waiting for us.</p>
+        <div class="review-name">Marcus R.</div>
+      </div>
+      <div class="review-card reveal">
+        <span class="review-mark">&ldquo;</span>
+        <p class="quote">Quiet, beautiful, mysterious. One of the most memorable stays of our lives.</p>
+        <div class="review-name">Sofia &amp; Daniel</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FINAL CTA ===================== -->
+<section class="final-cta">
+  <div class="wrap reveal">
+    <span class="eyebrow">Reservations</span>
+    <h2>Your Room Awaits</h2>
+    <p>Step beyond the ordinary and discover a retreat shaped by centuries of silence.</p>
+    <div class="cta-row">
+      <button class="btn btn-bronze" onclick="openBooking()">Book Your Stay</button>
+      <a href="#history" class="btn btn-outline">Explore the Sanctuary</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HISTORY ===================== -->
+<section class="history" id="history">
+  <svg class="history-seal" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#D6B87E" stroke-width="0.6"/><circle cx="50" cy="50" r="34" fill="none" stroke="#D6B87E" stroke-width="0.6"/><circle cx="50" cy="50" r="22" fill="none" stroke="#D6B87E" stroke-width="0.6"/></svg>
+  <div class="wrap history-inner reveal">
+    <span class="eyebrow">The Origins</span>
+    <h2>The History of Lethea</h2>
+    <p class="history-sub">Some places remember what history forgets.</p>
+
+    <span class="history-quote-mark">&ldquo;</span>
+    <div class="history-body">
+      <h4>The Sanctuary of Lethea</h4>
+      <p>Long before the hills became a destination for travellers, an isolated stone sanctuary stood among the mountains of Greece. Dedicated to <b>Aetheria</b>, an ancient deity associated with the forces of nature, the sanctuary attracted pilgrims who came seeking protection, guidance, and renewal.</p>
+      <p>Little is known about the ceremonies once performed within its walls. Ancient fragments mention a sacred observance held only at rare intervals, involving <b>three chosen attendants</b> and a mysterious offering to the goddess. The surviving accounts are incomplete, with several passages deliberately erased or lost over time.</p>
+      <p>The sanctuary was eventually abandoned, its chambers sealed beneath layers of earth and stone. Centuries later, its remains were uncovered and transformed into a secluded mountain retreat, preserving parts of the original structure within the renovated building.</p>
+      <p>Today, guests walk unknowingly through corridors that once belonged to a much older world. A sealed passage beneath the foundations, unusual markings on the old stonework, and references to an unfinished ceremony have continued to intrigue historians.</p>
+      <p>Whatever truly occurred at the sanctuary was never recorded in full.</p>
+    </div>
+
+    <div class="history-inscription">
+      <p>Perhaps some secrets were meant to remain buried.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <span class="logo">Lethea</span>
+        <p>A secluded retreat in the mountains of Greece.</p>
+      </div>
+      <div>
+        <h5>Navigate</h5>
+        <ul>
+          <li><a href="#rooms">Stay</a></li>
+          <li><a href="#rooms">Suites</a></li>
+          <li><a href="#experience">Experiences</a></li>
+          <li><a href="#history">History</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#location">Location</a></li>
+          <li><a href="#" onclick="openBooking(); return false;">Book Your Stay</a></li>
+          <li><a href="#top">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="#" onclick="openBooking(); return false;">Reservations</a></li>
+          <li><a href="mailto:stay@sanctuaryoflethea.com">stay@sanctuaryoflethea.com</a></li>
+          <li><a href="tel:+302100000000">+30 210 000 0000</a></li>
+          <li><a href="#">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 The Sanctuary of Lethea</span>
+      <span>Mount Aetheria, Greece</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== BOOKING MODAL ===================== -->
+<div class="modal-overlay" id="bookingOverlay">
+  <div class="modal">
+    <div id="modalForm">
+      <div class="modal-head">
+        <h3>Reserve Your Stay</h3>
+        <button class="modal-close" onclick="closeBooking()">&times;</button>
+      </div>
+      <p class="modal-sub">Availability is confirmed personally by our reservations team.</p>
+      <div class="modal-row">
+        <div class="m-field">
+          <label>Check In</label>
+          <input type="date" id="mCheckin">
+        </div>
+        <div class="m-field">
+          <label>Check Out</label>
+          <input type="date" id="mCheckout">
+        </div>
+      </div>
+      <div class="modal-row">
+        <div class="m-field">
+          <label>Guests</label>
+          <select id="mGuests">
+            <option>1 Guest</option><option selected>2 Guests</option><option>3 Guests</option><option>4 Guests</option>
+          </select>
+        </div>
+        <div class="m-field">
+          <label>Room / Suite</label>
+          <select id="mRoom">
+            <option>Any Available</option>
+            <option>The Aetheria Suite</option>
+            <option>The Pilgrim Chamber</option>
+            <option>The Lethea Residence</option>
+            <option>The Sanctuary Villa</option>
+          </select>
+        </div>
+      </div>
+      <label style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-soft); font-weight:600; display:block; margin-bottom:10px;">Optional Experiences</label>
+      <div class="m-experiences">
+        <label class="m-check"><input type="checkbox"> Rituals of Renewal &mdash; Private Wellness</label>
+        <label class="m-check"><input type="checkbox"> Guided Ancient Stone Tour</label>
+        <label class="m-check"><input type="checkbox"> Mediterranean Tasting Menu</label>
+      </div>
+      <button class="btn btn-primary" onclick="submitBooking()">Continue to Booking</button>
+    </div>
+    <div class="modal-confirm" id="modalConfirm">
+      <span class="check">&#10023;</span>
+      <h3>Request Received</h3>
+      <p style="margin-top:12px; font-size:14px;">Our reservations team will confirm your dates at the Sanctuary shortly.</p>
+      <button class="btn btn-dark" style="margin-top:26px;" onclick="closeBooking()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // header shrink
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // booking modal
+  function openBooking(roomName){
+    document.getElementById('bookingOverlay').classList.add('open');
+    document.getElementById('modalForm').style.display = 'block';
+    document.getElementById('modalConfirm').classList.remove('show');
+    if (roomName) document.getElementById('mRoom').value = roomName;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeBooking(){
+    document.getElementById('bookingOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function submitBooking(){
+    document.getElementById('modalForm').style.display = 'none';
+    document.getElementById('modalConfirm').classList.add('show');
+  }
+  document.getElementById('bookingOverlay').addEventListener('click', (e) => {
+    if (e.target.id === 'bookingOverlay') closeBooking();
+  });
+</script>
+
+</body>
+</html>
